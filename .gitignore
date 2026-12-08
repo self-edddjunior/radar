@@ -5,3 +5,7 @@ radar.db-shm
 
 # Chave de API nunca entra em arquivo. Use variável de ambiente.
 .env
+
+# A versão estática é gerada; só o posts.json é versionado (ele é a história).
+site/index.html
+site/.nojekyll

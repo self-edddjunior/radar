@@ -69,6 +69,89 @@ a.abrir:hover{background:#1b1b22}
 const $ = s => document.querySelector(s)
 let filtro = 'novos', busca = '', contagem = {}
 
+// ── fonte de dados ───────────────────────────────────────────
+// Com servidor (node server.mjs): API + SQLite.
+// Sem servidor (GitHub Pages, nginx, arquivo local): posts.json + localStorage.
+const Fonte = {
+  modo: null,
+  estaticos: null,
+  geradoEm: null,
+
+  estado() { try { return JSON.parse(localStorage.getItem('radar-estado') || '{}') } catch { return {} } },
+  gravarEstado(e) { localStorage.setItem('radar-estado', JSON.stringify(e)) },
+
+  async detectar() {
+    if (this.modo) return this.modo
+    try {
+      const r = await fetch('/api/config', { cache: 'no-store' })
+      if (r.ok) { this.modo = 'servidor'; return this.modo }
+    } catch {}
+    this.modo = 'estatico'
+    return this.modo
+  },
+
+  async carregarEstaticos() {
+    if (this.estaticos) return this.estaticos
+    const r = await fetch('posts.json', { cache: 'no-store' })
+    if (!r.ok) throw new Error('posts.json não encontrado')
+    const dados = await r.json()
+    this.geradoEm = dados.geradoEm
+    this.estaticos = dados.posts || []
+    return this.estaticos
+  },
+
+  async posts({ filtro, busca }) {
+    if (await this.detectar() === 'servidor') {
+      const u = new URL('/api/posts', location.origin)
+      u.searchParams.set('filtro', filtro)
+      if (busca) u.searchParams.set('busca', busca)
+      return (await fetch(u)).json()
+    }
+
+    const todos = await this.carregarEstaticos()
+    const estado = this.estado()
+    const com = todos.map(p => ({ ...p, ...(estado[p.url] || {}) }))
+    const visivel = com.filter(p => !p.oculto)
+
+    const contagem = {
+      novos: visivel.filter(p => !p.visto).length,
+      email: visivel.filter(p => (p.emails || []).length).length,
+      todos: visivel.length,
+      vistos: visivel.filter(p => p.visto).length,
+      ocultos: com.filter(p => p.oculto).length,
+    }
+
+    const regras = {
+      novos: p => !p.oculto && !p.visto,
+      email: p => !p.oculto && (p.emails || []).length,
+      vistos: p => !p.oculto && p.visto,
+      todos: p => !p.oculto,
+      ocultos: p => p.oculto,
+    }
+    const termo = busca.toLowerCase()
+    const posts = com
+      .filter(regras[filtro] || regras.novos)
+      .filter(p => !termo || `${p.texto} ${p.autor}`.toLowerCase().includes(termo))
+      .sort((a, b) => b.pontos - a.pontos || String(b.coletado_em).localeCompare(a.coletado_em))
+
+    return { posts, contagem }
+  },
+
+  async marcar(url, campo, valor) {
+    if (this.modo === 'servidor') {
+      await fetch('/api/marcar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url, campo, valor }),
+      })
+      return
+    }
+    const estado = this.estado()
+    estado[url] = { ...(estado[url] || {}), [campo]: valor ? 1 : 0 }
+    this.gravarEstado(estado)
+  },
+}
+
 const ABAS = [
   ['novos', 'Novos'],
   ['email', 'Com e-mail'],
@@ -115,15 +198,19 @@ function cartao(p) {
 }
 
 async function carregar() {
-  const u = new URL('/api/posts', location.origin)
-  u.searchParams.set('filtro', filtro)
-  if (busca) u.searchParams.set('busca', busca)
-  const dados = await (await fetch(u)).json()
-  contagem = dados.contagem
-  pintarAbas()
-  $('#lista').innerHTML = dados.posts.length
-    ? dados.posts.map(cartao).join('')
-    : `<div class="vazio">Nada aqui.${filtro === 'novos' ? '<br>Clique em <b>Buscar agora</b> para procurar posts.' : ''}</div>`
+  try {
+    const dados = await Fonte.posts({ filtro, busca })
+    contagem = dados.contagem
+    pintarAbas()
+    const dica = Fonte.modo === 'servidor'
+      ? '<br>Clique em <b>Buscar agora</b> para procurar posts.'
+      : '<br>A coleta roda sozinha no GitHub Actions.'
+    $('#lista').innerHTML = dados.posts.length
+      ? dados.posts.map(cartao).join('')
+      : `<div class="vazio">Nada aqui.${filtro === 'novos' ? dica : ''}</div>`
+  } catch (erro) {
+    $('#lista').innerHTML = `<div class="vazio">Não consegui carregar.<br>${esc(erro.message)}</div>`
+  }
 }
 
 $('#coletar').onclick = async () => {
@@ -174,19 +261,24 @@ $('#lista').onclick = async e => {
   const card = acao.closest('.card')
   const campo = acao.dataset.acao
   const valor = campo === 'oculto' ? 1 : (card.classList.contains('lido') ? 0 : 1)
-  await fetch('/api/marcar', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ url: card.dataset.url, campo, valor }),
-  })
+  await Fonte.marcar(card.dataset.url, campo, valor)
   carregar()
 }
 
-fetch('/api/config').then(r => r.json()).then(c => {
-  $('#fonte').textContent = `${c.provedor} · ${c.consultas.length} consultas`
-})
+async function rotulo() {
+  if (await Fonte.detectar() === 'servidor') {
+    const c = await (await fetch('/api/config')).json()
+    $('#fonte').textContent = `${c.provedor} · ${c.consultas.length} consultas`
+    return
+  }
+  $('#coletar').style.display = 'none'
+  await Fonte.carregarEstaticos().catch(() => {})
+  $('#fonte').textContent = Fonte.geradoEm
+    ? `atualizado ${new Date(Fonte.geradoEm).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}`
+    : 'modo estático'
+}
 
-carregar()
+rotulo().then(carregar)
 </script>
 </body>
 </html>

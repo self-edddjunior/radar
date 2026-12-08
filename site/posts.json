@@ -1,0 +1,83 @@
+{
+ "geradoEm": "2026-12-08T20:55:07.614Z",
+ "total": 5,
+ "consultas": 4,
+ "posts": [
+  {
+   "url": "https://www.linkedin.com/posts/ana-ribeiro-tech-4a1b2c3d_vagas-backend-remoto-activity-7271938471928-xYz1",
+   "autor": "Ana Ribeiro Tech",
+   "titulo": "Ana Ribeiro on LinkedIn: #vagas #backend",
+   "texto": "Vaga duplicada para testar dedupe — Estamos contratando Pessoa Desenvolvedora Backend (Node + TypeScript), 100% remoto, CLT. Interessados enviar currículo para vagas@nimbustech.com.br com o assunto BACKEND-SR. Vaga aberta até sexta.",
+   "emails": [
+    "vagas@nimbustech.com.br"
+   ],
+   "pontos": 13,
+   "consulta": "site:linkedin.com/posts (\"vaga\" OR \"contratando\" OR \"oportunidade\") (\"remoto\" OR \"home office\") (\"desenvolvedor\" OR \"software\" OR \"backend\" OR \"fullstack\") (\"@\" OR \"currículo\" OR \"cv\")",
+   "publicado_em": "2 days ago",
+   "visto_em": null,
+   "coletado_em": "2026-12-08T20:55:02.789Z",
+   "visto": 0,
+   "oculto": 0
+  },
+  {
+   "url": "https://www.linkedin.com/posts/techhub-recruiting_hiring-remote-activity-7274444444444-mNoP",
+   "autor": "Techhub Recruiting",
+   "titulo": "TechHub Recruiting on LinkedIn: hiring remote",
+   "texto": "TechHub Recruiting on LinkedIn: hiring remote — We are hiring a Senior Software Engineer, fully remote, LATAM friendly. Send your resume to careers@techhub.io — we review every application.",
+   "emails": [
+    "careers@techhub.io"
+   ],
+   "pontos": 9,
+   "consulta": "site:linkedin.com/posts (\"vaga\" OR \"contratando\" OR \"oportunidade\") (\"remoto\" OR \"home office\") (\"desenvolvedor\" OR \"software\" OR \"backend\" OR \"fullstack\") (\"@\" OR \"currículo\" OR \"cv\")",
+   "publicado_em": "12 hours ago",
+   "visto_em": null,
+   "coletado_em": "2026-12-08T20:55:02.790Z",
+   "visto": 0,
+   "oculto": 0
+  },
+  {
+   "url": "https://www.linkedin.com/posts/juliana-prado-11aa22_oportunidade-activity-7272222222222-eFgH",
+   "autor": "Juliana Prado",
+   "titulo": "Juliana Prado on LinkedIn: oportunidade híbrida",
+   "texto": "Juliana Prado on LinkedIn: oportunidade híbrida — Oportunidade para Analista de Suporte, modelo híbrido em São Paulo, 3x presencial. Enviar cv para rh@exemplo.com.br",
+   "emails": [
+    "rh@exemplo.com.br"
+   ],
+   "pontos": 7,
+   "consulta": "site:linkedin.com/posts (\"vaga\" OR \"contratando\" OR \"oportunidade\") (\"remoto\" OR \"home office\") (\"desenvolvedor\" OR \"software\" OR \"backend\" OR \"fullstack\") (\"@\" OR \"currículo\" OR \"cv\")",
+   "publicado_em": "1 day ago",
+   "visto_em": null,
+   "coletado_em": "2026-12-08T20:55:02.790Z",
+   "visto": 0,
+   "oculto": 0
+  },
+  {
+   "url": "https://www.linkedin.com/posts/carlos-mendes-9f8e7d_estamos-contratando-activity-7271111111111-aBcD",
+   "autor": "Carlos Mendes",
+   "titulo": "Carlos Mendes on LinkedIn: estamos contratando",
+   "texto": "Carlos Mendes on LinkedIn: estamos contratando — Meu time está crescendo! Buscando Engenheiro de Dados pleno, trabalho remoto. Chama no inbox que eu passo os detalhes.",
+   "emails": [],
+   "pontos": 3,
+   "consulta": "site:linkedin.com/posts (\"vaga\" OR \"contratando\" OR \"oportunidade\") (\"remoto\" OR \"home office\") (\"desenvolvedor\" OR \"software\" OR \"backend\" OR \"fullstack\") (\"@\" OR \"currículo\" OR \"cv\")",
+   "publicado_em": "5 hours ago",
+   "visto_em": null,
+   "coletado_em": "2026-12-08T20:55:02.790Z",
+   "visto": 0,
+   "oculto": 0
+  },
+  {
+   "url": "https://www.linkedin.com/posts/rafael-souza-33bb44_parabens-activity-7273333333333-iJkL",
+   "autor": "Rafael Souza",
+   "titulo": "Rafael Souza on LinkedIn: parabéns ao time",
+   "texto": "Rafael Souza on LinkedIn: parabéns ao time — Parabéns à Marina pela promoção! Feliz em anunciar que ela assume a liderança técnica do time.",
+   "emails": [],
+   "pontos": -2,
+   "consulta": "site:linkedin.com/posts (\"vaga\" OR \"contratando\" OR \"oportunidade\") (\"remoto\" OR \"home office\") (\"desenvolvedor\" OR \"software\" OR \"backend\" OR \"fullstack\") (\"@\" OR \"currículo\" OR \"cv\")",
+   "publicado_em": "3 days ago",
+   "visto_em": null,
+   "coletado_em": "2026-12-08T20:55:02.790Z",
+   "visto": 0,
+   "oculto": 0
+  }
+ ]
+}

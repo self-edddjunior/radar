@@ -96,7 +96,49 @@ Publicações do LinkedIn — que é justamente onde eles quebram com mais de um
 
 ---
 
-## Rodar sozinho
+## Hospedar como site
+
+O front funciona de dois jeitos, com **um arquivo só** (`public/index.html`):
+
+| Modo | Dados | Lido/oculto | Quando |
+|---|---|---|---|
+| **servidor** | API + SQLite | no banco | `node server.mjs`, na sua máquina |
+| **estático** | `posts.json` | `localStorage` | GitHub Pages, nginx, Cloudflare, arquivo local |
+
+Ele detecta sozinho: tenta `/api/config` e, se não houver backend, cai no `posts.json`.
+
+```bash
+node build-site.mjs      # → site/ (index.html + posts.json + .nojekyll)
+```
+
+O `build-site.mjs` **lê o `site/posts.json` anterior antes de coletar**, então a história
+não se perde entre execuções e o git mostra o diff de cada coleta. Se *todas* as consultas
+falharem (chave vencida, cota estourada, rede fora), ele sai com erro em vez de publicar um
+site vazio por cima de um que estava bom.
+
+### GitHub Actions + Pages
+
+`.github/workflows/coletar.yml` já está pronto: roda 8h, 12h e 16h (Brasília) em dias de
+semana, commita o `site/posts.json` e publica no Pages.
+
+1. **Settings → Secrets and variables → Actions** → `SERPER_API_KEY`
+2. **Settings → Pages** → Source: **GitHub Actions**
+3. Aba **Actions** → *coletar* → **Run workflow** para a primeira rodada
+
+> ⚠️ **Pages em repositório privado de organização exige plano pago.** No plano gratuito,
+> ou o repositório vira público — e aí suas consultas e o que você está procurando ficam
+> visíveis — ou use uma das opções abaixo.
+
+### As alternativas, por ordem de recomendação
+
+| Onde | Custo | Repo privado | Observação |
+|---|---|---|---|
+| **Cloudflare Pages** | grátis | ✅ | Conecta no repo privado, build `node build-site.mjs`, diretório `site`. **A melhor opção se o Pages não liberar** |
+| **Seu home-server** | grátis | ✅ | `site/` servido pelo nginx atrás da VPN. Mais privado de todos; depende da VPN voltar |
+| **GitHub Pages** | Pro | ✅ | Workflow já pronto |
+| GitHub Pages em repo público | grátis | ❌ | Expõe o que você procura. Não recomendo |
+
+### Rodar o coletor sozinho na sua máquina
 
 ```cron
 */30 8-20 * * 1-5  cd ~/radar && curl -s -X POST localhost:7676/api/coletar >/dev/null
