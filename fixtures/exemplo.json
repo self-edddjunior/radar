@@ -1,0 +1,44 @@
+[
+  {
+    "titulo": "Ana Ribeiro on LinkedIn: #vagas #backend",
+    "url": "https://www.linkedin.com/posts/ana-ribeiro-tech-4a1b2c3d_vagas-backend-remoto-activity-7271938471928-xYz1?utm_source=share",
+    "texto": "Estamos contratando Pessoa Desenvolvedora Backend (Node + TypeScript), 100% remoto, CLT. Interessados enviar currículo para vagas@nimbustech.com.br com o assunto BACKEND-SR.",
+    "publicadoEm": "2 days ago"
+  },
+  {
+    "titulo": "Carlos Mendes on LinkedIn: estamos contratando",
+    "url": "https://br.linkedin.com/posts/carlos-mendes-9f8e7d_estamos-contratando-activity-7271111111111-aBcD/",
+    "texto": "Meu time está crescendo! Buscando Engenheiro de Dados pleno, trabalho remoto. Chama no inbox que eu passo os detalhes.",
+    "publicadoEm": "5 hours ago"
+  },
+  {
+    "titulo": "Juliana Prado on LinkedIn: oportunidade híbrida",
+    "url": "https://www.linkedin.com/posts/juliana-prado-11aa22_oportunidade-activity-7272222222222-eFgH",
+    "texto": "Oportunidade para Analista de Suporte, modelo híbrido em São Paulo, 3x presencial. Enviar cv para rh@exemplo.com.br",
+    "publicadoEm": "1 day ago"
+  },
+  {
+    "titulo": "Rafael Souza on LinkedIn: parabéns ao time",
+    "url": "https://www.linkedin.com/posts/rafael-souza-33bb44_parabens-activity-7273333333333-iJkL",
+    "texto": "Parabéns à Marina pela promoção! Feliz em anunciar que ela assume a liderança técnica do time.",
+    "publicadoEm": "3 days ago"
+  },
+  {
+    "titulo": "TechHub Recruiting on LinkedIn: hiring remote",
+    "url": "https://www.linkedin.com/posts/techhub-recruiting_hiring-remote-activity-7274444444444-mNoP",
+    "texto": "We are hiring a Senior Software Engineer, fully remote, LATAM friendly. Send your resume to careers@techhub.io — we review every application.",
+    "publicadoEm": "12 hours ago"
+  },
+  {
+    "titulo": "Vaga duplicada para testar dedupe",
+    "url": "https://www.linkedin.com/posts/ana-ribeiro-tech-4a1b2c3d_vagas-backend-remoto-activity-7271938471928-xYz1/",
+    "texto": "Estamos contratando Pessoa Desenvolvedora Backend (Node + TypeScript), 100% remoto, CLT. Interessados enviar currículo para vagas@nimbustech.com.br com o assunto BACKEND-SR. Vaga aberta até sexta.",
+    "publicadoEm": "2 days ago"
+  },
+  {
+    "titulo": "Página de empresa, não é post",
+    "url": "https://www.linkedin.com/company/nimbustech/",
+    "texto": "Nimbus Tech — consultoria de engenharia de software.",
+    "publicadoEm": null
+  }
+]

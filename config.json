@@ -1,0 +1,16 @@
+{
+  "provedor": "arquivo",
+  "chaveEnv": "SERPER_API_KEY",
+  "caminho": "./fixtures/exemplo.json",
+  "base": "",
+  "cx": "",
+  "limite": 100,
+  "janela": "w",
+  "intervaloMs": 1200,
+  "consultas": [
+    "site:linkedin.com/posts (\"vaga\" OR \"contratando\" OR \"oportunidade\") (\"remoto\" OR \"home office\") (\"desenvolvedor\" OR \"software\" OR \"backend\" OR \"fullstack\") (\"@\" OR \"currículo\" OR \"cv\")",
+    "site:linkedin.com/posts (\"estamos contratando\" OR \"meu time\" OR \"buscando\") (\"remoto\" OR \"100% remoto\") (\"engenheiro\" OR \"analista\" OR \"dados\" OR \"frontend\")",
+    "site:linkedin.com/posts (\"vaga\" OR \"oportunidade\") (\"remoto\" OR \"home office\") (\"java\" OR \"node\" OR \"typescript\" OR \"react\" OR \"python\" OR \"nestjs\") -\"híbrido\" -\"presencial\"",
+    "site:linkedin.com/posts (\"hiring\" OR \"looking for\") (\"remote\" OR \"latam\" OR \"brazil\") (\"software engineer\" OR \"backend\" OR \"fullstack\") (\"cv\" OR \"resume\" OR \"email\")"
+  ]
+}

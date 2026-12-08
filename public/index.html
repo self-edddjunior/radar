@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radar de vagas</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0b0b0e;--card:#141419;--linha:#23232b;--txt:#e9e9ee;--fraco:#8b8b96;--azul:#6aa9ff;--verde:#5ad8a6;--amb:#ffb547}
+body{background:var(--bg);color:var(--txt);font:15px/1.55 ui-sans-serif,-apple-system,'Segoe UI',Inter,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:rgba(11,11,14,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+.topo{display:flex;align-items:center;gap:12px;padding:16px 0 12px}
+h1{font-size:17px;font-weight:600;letter-spacing:-.01em}
+h1 small{color:var(--fraco);font-weight:400;font-size:12.5px;margin-left:6px}
+button{font:inherit;cursor:pointer;border-radius:9px;border:1px solid var(--linha);background:#1b1b22;color:var(--txt);padding:7px 13px;transition:background .12s}
+button:hover:not(:disabled){background:#25252e}
+button:disabled{opacity:.5;cursor:default}
+button.primario{background:var(--azul);border-color:var(--azul);color:#06121f;font-weight:600}
+button.primario:hover:not(:disabled){background:#7fb6ff}
+.abas{display:flex;gap:7px;padding-bottom:13px;flex-wrap:wrap}
+.aba{padding:6px 12px;font-size:13px;border-radius:999px}
+.aba.on{background:var(--txt);color:var(--bg);border-color:var(--txt);font-weight:600}
+.aba b{opacity:.65;font-weight:500;margin-left:5px}
+#busca{flex:1;min-width:0;padding:7px 12px;border-radius:9px;border:1px solid var(--linha);background:#141419;color:var(--txt);font-size:13.5px;outline:none}
+#busca:focus{border-color:#3a3a46}
+main{max-width:720px;margin:0 auto;padding:20px 18px 80px}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:13px;padding:17px;margin-bottom:13px}
+.card.lido{opacity:.45}
+.cab{display:flex;align-items:baseline;gap:9px;margin-bottom:9px;flex-wrap:wrap}
+.autor{font-weight:600;font-size:14px}
+.meta{color:var(--fraco);font-size:12px}
+.selo{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--linha);color:var(--fraco)}
+.selo.quente{border-color:var(--verde);color:var(--verde)}
+.txt{font-size:14px;color:#cfcfd8;white-space:pre-wrap;word-break:break-word}
+.emails{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.email{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;background:#102a1f;border:1px solid #1e5a42;color:var(--verde);padding:5px 11px;border-radius:8px;cursor:pointer}
+.email:hover{background:#15392a}
+.email.copiado{background:var(--verde);color:#062014;border-color:var(--verde)}
+.acoes{display:flex;gap:8px;margin-top:13px}
+.acoes button{font-size:12.5px;padding:6px 11px}
+a.abrir{text-decoration:none;color:var(--azul);font-size:12.5px;padding:6px 11px;border:1px solid var(--linha);border-radius:9px}
+a.abrir:hover{background:#1b1b22}
+.vazio{text-align:center;color:var(--fraco);padding:70px 20px;font-size:14px}
+#aviso{display:none;margin:0 0 16px;padding:12px 15px;border-radius:11px;font-size:13.5px;border:1px solid}
+#aviso.erro{display:block;background:#2a1314;border-color:#5a1e21;color:#ff9b9b}
+#aviso.ok{display:block;background:#102a1f;border-color:#1e5a42;color:var(--verde)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="topo">
+      <h1>📡 Radar<small id="fonte"></small></h1>
+      <input id="busca" placeholder="filtrar por palavra…" autocomplete="off">
+      <button id="coletar" class="primario">Buscar agora</button>
+    </div>
+    <div class="abas" id="abas"></div>
+  </div>
+</header>
+
+<main>
+  <div id="aviso"></div>
+  <div id="lista"></div>
+</main>
+
+<script>
+const $ = s => document.querySelector(s)
+let filtro = 'novos', busca = '', contagem = {}
+
+const ABAS = [
+  ['novos', 'Novos'],
+  ['email', 'Com e-mail'],
+  ['todos', 'Todos'],
+  ['vistos', 'Vistos'],
+  ['ocultos', 'Ocultos'],
+]
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+
+function aviso(texto, tipo) {
+  const el = $('#aviso')
+  el.className = texto ? tipo : ''
+  el.textContent = texto
+}
+
+function pintarAbas() {
+  $('#abas').innerHTML = ABAS.map(([id, rotulo]) => {
+    const n = contagem[id]
+    return `<button class="aba ${id === filtro ? 'on' : ''}" data-filtro="${id}">${rotulo}${
+      n != null ? `<b>${n}</b>` : ''}</button>`
+  }).join('')
+}
+
+function cartao(p) {
+  const emails = (p.emails || []).map(e =>
+    `<button class="email" data-email="${esc(e)}">${esc(e)}</button>`).join('')
+  const quente = p.pontos >= 7
+  return `
+  <article class="card ${p.visto ? 'lido' : ''}" data-url="${esc(p.url)}">
+    <div class="cab">
+      <span class="autor">${esc(p.autor || 'sem autor')}</span>
+      ${p.publicado_em ? `<span class="meta">${esc(p.publicado_em)}</span>` : ''}
+      <span class="selo ${quente ? 'quente' : ''}">${p.pontos} pts</span>
+    </div>
+    <div class="txt">${esc(p.texto)}</div>
+    ${emails ? `<div class="emails">${emails}</div>` : ''}
+    <div class="acoes">
+      <a class="abrir" href="${esc(p.url)}" target="_blank" rel="noopener">Abrir no LinkedIn ↗</a>
+      <button data-acao="visto">${p.visto ? 'Marcar como novo' : 'Já vi'}</button>
+      <button data-acao="oculto">Ocultar</button>
+    </div>
+  </article>`
+}
+
+async function carregar() {
+  const u = new URL('/api/posts', location.origin)
+  u.searchParams.set('filtro', filtro)
+  if (busca) u.searchParams.set('busca', busca)
+  const dados = await (await fetch(u)).json()
+  contagem = dados.contagem
+  pintarAbas()
+  $('#lista').innerHTML = dados.posts.length
+    ? dados.posts.map(cartao).join('')
+    : `<div class="vazio">Nada aqui.${filtro === 'novos' ? '<br>Clique em <b>Buscar agora</b> para procurar posts.' : ''}</div>`
+}
+
+$('#coletar').onclick = async () => {
+  const botao = $('#coletar')
+  botao.disabled = true
+  botao.textContent = 'Buscando…'
+  aviso('', '')
+  try {
+    const r = await (await fetch('/api/coletar', { method: 'POST' })).json()
+    if (r.erro) aviso(r.erro, 'erro')
+    else if (r.erros?.length) aviso(`${r.novos} novos. Falhas: ${r.erros.map(e => e.erro).join(' · ')}`, 'erro')
+    else aviso(`${r.novos} post(s) novo(s), ${r.revistos} já conhecido(s).`, 'ok')
+    await carregar()
+  } catch (e) {
+    aviso(String(e.message || e), 'erro')
+  } finally {
+    botao.disabled = false
+    botao.textContent = 'Buscar agora'
+  }
+}
+
+$('#abas').onclick = e => {
+  const b = e.target.closest('.aba')
+  if (!b) return
+  filtro = b.dataset.filtro
+  carregar()
+}
+
+let debounce
+$('#busca').oninput = e => {
+  clearTimeout(debounce)
+  busca = e.target.value.trim()
+  debounce = setTimeout(carregar, 250)
+}
+
+$('#lista').onclick = async e => {
+  const emailBtn = e.target.closest('.email')
+  if (emailBtn) {
+    await navigator.clipboard.writeText(emailBtn.dataset.email)
+    emailBtn.classList.add('copiado')
+    const antes = emailBtn.textContent
+    emailBtn.textContent = 'copiado ✓'
+    setTimeout(() => { emailBtn.classList.remove('copiado'); emailBtn.textContent = antes }, 1200)
+    return
+  }
+  const acao = e.target.closest('[data-acao]')
+  if (!acao) return
+  const card = acao.closest('.card')
+  const campo = acao.dataset.acao
+  const valor = campo === 'oculto' ? 1 : (card.classList.contains('lido') ? 0 : 1)
+  await fetch('/api/marcar', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ url: card.dataset.url, campo, valor }),
+  })
+  carregar()
+}
+
+fetch('/api/config').then(r => r.json()).then(c => {
+  $('#fonte').textContent = `${c.provedor} · ${c.consultas.length} consultas`
+})
+
+carregar()
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# O banco tem o que você está procurando e o que já descartou. Não vai para o git.
+radar.db
+radar.db-wal
+radar.db-shm
+
+# Chave de API nunca entra em arquivo. Use variável de ambiente.
+.env
