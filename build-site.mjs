@@ -38,20 +38,25 @@ if (existsSync(saida)) {
 }
 
 // ── coleta ───────────────────────────────────────────────────
+let vazias = 0
 const resultado = await coletar(db, config, {
-  aoAndar: ({ consulta, achados }) => console.log(`  ${achados} resultados · ${consulta.slice(0, 60)}…`),
+  aoAndar: ({ consulta, idioma, pagina, achados, novos }) => {
+    if (!achados) vazias++
+    console.log(`  [${idioma} p${pagina}] ${String(achados).padStart(2)} achados, ${novos} novos · ${consulta.slice(0, 52)}…`)
+  },
 })
 
-for (const { consulta, erro } of resultado.erros) {
-  console.error(`  ERRO em "${consulta.slice(0, 50)}…": ${erro}`)
+for (const { consulta, pagina, erro } of resultado.erros) {
+  console.error(`  ERRO [p${pagina}] "${consulta.slice(0, 45)}…": ${erro}`)
 }
 
-// Falhar o build quando nenhuma consulta funcionou evita publicar um site vazio
-// por cima de um que estava bom (chave expirada, cota estourada, rede fora).
-if (resultado.erros.length === config.consultas.length) {
-  console.error('\ntodas as consultas falharam — o site anterior fica como está')
+// Publicar um site vazio por cima de um que estava bom é pior do que não publicar.
+// Falha quando nada veio: buscador fora, bloqueio do motor, rede caída.
+if (resultado.novos === 0 && resultado.revistos === 0) {
+  console.error('\nnenhuma busca trouxe resultado — o site anterior fica como está')
   process.exit(1)
 }
+console.log(`\n${resultado.buscas} buscas · ${vazias} vazias · ${resultado.erros.length} com erro`)
 
 // ── grava ────────────────────────────────────────────────────
 const posts = listar(db, { filtro: 'todos', limite: MAX_POSTS })

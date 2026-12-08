@@ -5,13 +5,44 @@
   "caminho": "./fixtures/exemplo.json",
   "cx": "",
   "limite": 100,
-  "janela": "w",
-  "intervaloMs": 2000,
-  "consultas": [
-    "site:linkedin.com/posts (\"vaga\" OR \"contratando\" OR \"oportunidade\") (\"remoto\" OR \"home office\") (\"desenvolvedor\" OR \"software\" OR \"backend\" OR \"fullstack\") (\"@\" OR \"currículo\" OR \"cv\")",
-    "site:linkedin.com/posts (\"estamos contratando\" OR \"meu time\" OR \"buscando\") (\"remoto\" OR \"100% remoto\") (\"engenheiro\" OR \"analista\" OR \"dados\" OR \"frontend\")",
-    "site:linkedin.com/posts (\"vaga\" OR \"oportunidade\") (\"remoto\" OR \"home office\") (\"java\" OR \"node\" OR \"typescript\" OR \"react\" OR \"python\" OR \"nestjs\") -\"híbrido\" -\"presencial\"",
-    "site:linkedin.com/posts (\"vaga\" OR \"contratando\") (\"remoto\" OR \"home office\") (\"CLT\" OR \"PJ\") (\"pleno\" OR \"sênior\" OR \"senior\")",
-    "site:linkedin.com/posts (\"hiring\" OR \"looking for\") (\"remote\" OR \"latam\" OR \"brazil\") (\"software engineer\" OR \"backend\" OR \"fullstack\") (\"cv\" OR \"resume\" OR \"email\")"
-  ]
+  "janela": "",
+  "paginas": 2,
+  "intervaloMs": 3000,
+  "grupos": [
+    {
+      "idioma": "pt-BR",
+      "consultas": [
+        "site:linkedin.com/posts \"vagas@\" (\"remoto\" OR \"home office\")",
+        "site:linkedin.com/posts \"rh@\" vaga (\"remoto\" OR \"home office\")",
+        "site:linkedin.com/posts \"recrutamento@\" (\"remoto\" OR \"home office\")",
+        "site:linkedin.com/posts (\"curriculo@\" OR \"talentos@\" OR \"selecao@\" OR \"carreiras@\") vaga",
+        "site:linkedin.com/posts \"gmail.com\" vaga remoto (desenvolvedor OR software OR dados)",
+        "site:linkedin.com/posts (\"outlook.com\" OR \"hotmail.com\") vaga remoto (TI OR desenvolvedor)",
+        "site:linkedin.com/posts \"enviar currículo para\" remoto",
+        "site:linkedin.com/posts (\"envie seu currículo\" OR \"envie seu cv\") remoto",
+        "site:linkedin.com/posts (\"encaminhe\" OR \"encaminhar\") (\"cv\" OR \"currículo\") remoto vaga",
+        "site:linkedin.com/posts \"cv para\" remoto (desenvolvedor OR engenheiro OR analista)",
+        "site:linkedin.com/posts \"interessados enviar\" remoto (vaga OR oportunidade)",
+        "site:linkedin.com/posts (\"vaga\" OR \"contratando\" OR \"oportunidade\") (\"remoto\" OR \"home office\") (\"desenvolvedor\" OR \"software\" OR \"backend\" OR \"fullstack\")",
+        "site:linkedin.com/posts (\"estamos contratando\" OR \"meu time\" OR \"buscando\") (\"remoto\" OR \"100% remoto\") (\"engenheiro\" OR \"analista\" OR \"dados\" OR \"frontend\")",
+        "site:linkedin.com/posts (\"vaga\" OR \"oportunidade\") (\"remoto\" OR \"home office\") (\"java\" OR \"node\" OR \"typescript\" OR \"react\" OR \"python\" OR \"nestjs\")",
+        "site:linkedin.com/posts (\"vaga\" OR \"contratando\") (\"remoto\" OR \"home office\") (\"CLT\" OR \"PJ\") (\"pleno\" OR \"sênior\")",
+        "site:linkedin.com/posts (\"vaga\" OR \"oportunidade\") \"100% remoto\" (\"devops\" OR \"cloud\" OR \"QA\" OR \"mobile\" OR \"product\")"
+      ]
+    },
+    {
+      "idioma": "en",
+      "consultas": [
+        "site:linkedin.com/posts \"careers@\" remote hiring",
+        "site:linkedin.com/posts (\"jobs@\" OR \"hiring@\" OR \"talent@\") remote",
+        "site:linkedin.com/posts \"send your resume to\" remote",
+        "site:linkedin.com/posts (\"send your cv to\" OR \"apply by sending\") remote",
+        "site:linkedin.com/posts \"gmail.com\" hiring remote (developer OR engineer)",
+        "site:linkedin.com/posts (\"hiring\" OR \"looking for\") (\"remote\" OR \"latam\" OR \"brazil\") (\"software engineer\" OR \"backend\" OR \"fullstack\")",
+        "site:linkedin.com/posts \"we are hiring\" (\"fully remote\" OR \"remote first\") engineer",
+        "site:linkedin.com/posts (\"remote\" OR \"latam\") (\"node\" OR \"java\" OR \"react\" OR \"python\") (\"cv\" OR \"resume\" OR \"email\")"
+      ]
+    }
+  ],
+  "engines": "google,bing,brave,yahoo,duckduckgo"
 }
