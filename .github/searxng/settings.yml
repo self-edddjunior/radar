@@ -1,0 +1,13 @@
+# SearXNG só para o coletor: sobe, responde as consultas em JSON e morre junto com o job.
+# Não é uma instância pública — ninguém além do próprio runner a alcança.
+use_default_settings: true
+
+server:
+  secret_key: "radar-efemero-sem-valor"
+  limiter: false
+  public_instance: false
+
+search:
+  formats: [html, json]
+  safe_search: 0
+  default_lang: "pt-BR"

@@ -25,20 +25,36 @@ jobs:
         with:
           node-version: "24"
 
+      # O buscador sobe aqui dentro, responde ao coletor e morre com o job.
+      # É o que dispensa chave de API: nenhum serviço de terceiro no caminho.
+      - name: Subir o SearXNG
+        run: |
+          docker run -d --name searxng -p 8899:8080 \
+            -v "$GITHUB_WORKSPACE/.github/searxng/settings.yml:/etc/searxng/settings.yml:ro" \
+            searxng/searxng
+          for i in $(seq 1 45); do
+            curl -sf http://127.0.0.1:8899/ >/dev/null && echo "pronto em ${i}s" && exit 0
+            sleep 1
+          done
+          echo "o SearXNG não subiu a tempo" >&2
+          docker logs searxng | tail -30
+          exit 1
+
       - name: Coletar e gerar o site
         env:
-          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
-          SEARXNG_URL: ${{ secrets.SEARXNG_URL }}
-          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
-          GOOGLE_CSE_ID: ${{ secrets.GOOGLE_CSE_ID }}
+          SEARXNG_URL: http://127.0.0.1:8899
         run: node build-site.mjs
+
+      - name: Diagnóstico quando a coleta falha
+        if: failure()
+        run: docker logs searxng | tail -40
 
       - name: Guardar o resultado no repositório
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site/posts.json
-          git diff --cached --quiet || git commit -m "chore: coleta de $(date -u +%d/%m\ %H:%M) UTC"
+          git diff --cached --quiet || git commit -m "chore: coleta de $(date -u '+%d/%m %H:%M') UTC"
           git push
 
       - uses: actions/configure-pages@v5
